@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Generated Summary</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #111827;
+
+            background-image:
+                linear-gradient(
+                    rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.55)
+                ),
+                url("/static/images/background.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            background-color: #1f2937;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li {
+            margin-left: 25px;
+        }
+
+        .navbar ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffffff;
+        }
+
+        .navbar ul li a.active {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        /* ---------- PAGE CONTENT ---------- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.35);
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .box h3 {
+            margin-top: 0;
+            color: #111827;
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+            padding-bottom: 10px;
+        }
+
+        .box p {
+            font-size: 16px;
+            line-height: 1.7;
+            text-align: justify;
+            color: #1f2937;
+        }
+
+        /* ---------- IMAGE STYLING ---------- */
+        img {
+            border-radius: 50%;
+            border: 2px solid #22c55e;
+            margin: 0 6px;
+            vertical-align: middle;
+            transition: transform 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.6);
+        }
+
+        /* ---------- ACTION BUTTON ---------- */
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .actions a {
+            display: inline-block;
+            padding: 12px 26px;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .actions a:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">📜 Mythological Summarizer</div>
+    <ul>
+        <li><a href="/">Stored Character Summaries</a></li>
+        <li><a href="/home" class="active">Generate Summary</a></li>
+    </ul>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="container">
+
+    <div class="box">
+        <h3>Generated Summary</h3>
+        <p>{{ summary }}</p>
+    </div>
+
+    <div class="box">
+        <h3>Summary with Character Images</h3>
+        <p>{{ img_summary | safe }}</p>
+    </div>
+
+    <div class="actions">
+        <a href="/home">← Summarize Another Text</a>
+    </div>
+
+</div>
+
+</body>
+</html>

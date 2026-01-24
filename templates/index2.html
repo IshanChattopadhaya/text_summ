@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mythological Text Summarizer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #111827;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+        url("/static/images/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            background-color: #1f2937;
+            padding: 14px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar ul li {
+            margin-left: 25px;
+        }
+
+        .navbar ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        .navbar ul li a:hover {
+            color: #ffffff;
+        }
+
+        .navbar ul li a.active {
+            color: #22c55e;
+            font-weight: 600;
+        }
+
+        /* ---------- PAGE LAYOUT ---------- */
+        .page-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 70px);
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.35);
+            width: 700px;
+            padding: 30px;
+            border-radius: 14px;
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+        }
+
+
+        .card h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #111827;
+}
+
+        .subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+        textarea {
+    width: 100%;
+    height: 200px;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    resize: none;
+    color: #111827;
+}
+
+textarea::placeholder {
+    color: #4b5563;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+
+        /* ---------- MODEL BUTTONS ---------- */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 22px;
+            font-size: 15px;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .t5 { background: #2563eb; }
+        .pegasus { background: #dc2626; }
+        .led { background: #16a34a; }
+
+        /* ---------- MODEL INFO ---------- */
+        .model-info {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #1f2937;
+    text-align: center;
+}
+
+        .model-info span {
+            display: inline-block;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">📜 Mythological Summarizer</div>
+    <ul>
+        <li><a href="/">Stored Character Summaries</a></li>
+        <li><a href="/home" class="active">Generate Summary</a></li>
+    </ul>
+</div>
+
+<!-- PAGE CONTENT -->
+<div class="page-container">
+    <div class="card">
+        <h2>Generate a New Summary</h2>
+        <div class="subtitle">
+            Summarize Mahabharata / Gita / mythological text using AI models
+        </div>
+
+        <form action="/summarize" method="POST">
+            <textarea 
+                name="text" 
+                placeholder="Paste your mythological text here..."
+                required></textarea>
+
+            <input type="hidden" name="model_type" id="model_type">
+
+            <div class="buttons">
+                <button type="submit" class="t5" onclick="setModel('t5')">T5</button>
+                <!-- <button type="submit" class="pegasus" onclick="setModel('pegasus')">Pegasus</button>-->
+                <button type="submit" class="led" onclick="setModel('led')">LED</button>
+            </div>
+        </form>
+
+        <div class="model-info">
+            <span><b>T5</b>: Short / medium text</span>
+            <!-- <span><b>Pegasus</b>: Abstractive summaries</span>-->
+            <span><b>LED</b>: Long documents</span>
+        </div>
+    </div>
+</div>
+
+<script>
+function setModel(model) {
+    document.getElementById("model_type").value = model;
+}
+</script>
+
+</body>
+</html>
