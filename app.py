@@ -122,15 +122,34 @@ with open('character_images.json') as json_file:
 
 
 def replace_names_with_images(summary):
-    """Replace character names in the summary with corresponding image tags and names."""
-    for name, img_path in character_images.items():
-        # Replace each character name with an image tag followed by the name in text
-        summary = re.sub(
-            rf'\b{name}\b', 
-            f'<img src="{img_path}" alt="{name}" width="75" height="75"> ({name})', 
-            summary
+    """
+    Safely replace character names with image tags
+    without breaking existing HTML.
+    """
+
+    # Sort names by length (important: Dronacharya before Drona)
+    names = sorted(character_images.keys(), key=len, reverse=True)
+
+    # Build regex pattern with word boundaries
+    pattern = r'\b(' + '|'.join(map(re.escape, names)) + r')\b'
+
+    def replacer(match):
+        name = match.group(0)
+        img_path = character_images.get(name)
+
+        if not img_path:
+            return name
+
+        return (
+            f'<img src="{img_path}" alt="{name}" '
+            f'width="75" height="75" '
+            f'style="vertical-align: middle; margin: 0 6px;">'
+            f'({name})'
         )
-    return summary
+
+    # Single-pass substitution (CRITICAL)
+    return re.sub(pattern, replacer, summary)
+
 
 
 def get_keyphrases(character):
